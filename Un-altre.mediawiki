@@ -1,0 +1,26 @@
+* Al app-module
+import { HttpClientModule } from '@angular/common/http'
+
+* Serveis:
+· constructor( private http: HttpClient) {} —> Injectar servei http —> peticions http, post… en base Observables. +control! que promeses.
+· private apiUrl: string = ‘ https://…api ’ —> Crearem propietat de la classe amb la url
+	serveiCercar ( terme: string): Observable<interf[]> {
+		const url = `${ this.apiUrl } /name ${ terme } ‘;
+		return this.http.get<interf[]>( url ); }
+
+* Component amb cercador. + Gestionar el error.
+    * Injectar el servei
+    * terme: string;  cercatsApi: Interficie [] ; hihaError: boolean
+	
+	   ` paginaCercar (terme:string){
+this.hihaError = false
+this.terme = terme
+   
+this.servei.serveiCercar( terme )
+.subscribe(( resp ) => {
+     		 this.cercatsApi = resp
+  
+    		}, (err) => {  —> per a errors
+      		this.hihaError = true
+     		this.paisos    = []
+    		} ) }`
